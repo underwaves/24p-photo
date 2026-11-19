@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
                 to={link.path}
                 className={`relative px-5 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap shrink-0 ${
                   isActive(link.path)
-                    ? 'bg-accent text-accent-fg shadow-sm'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
                     : 'text-fg-light-muted dark:text-fg-dark-muted hover:text-fg-light dark:hover:text-fg-dark'
                 }`}
               >
@@ -139,7 +139,7 @@ export const Navbar: React.FC = () => {
             <a
               href="#contact"
               onClick={handleContactClick}
-              className="flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium rounded-full bg-accent text-accent-fg hover:bg-accent-hover transition-colors shadow-sm ml-1 whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium rounded-full bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors shadow-sm ml-1 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <PhoneCall className="w-3.5 h-3.5 shrink-0" />
               <span className="whitespace-nowrap">ติดต่อจ้างงาน</span>
@@ -181,7 +181,7 @@ export const Navbar: React.FC = () => {
                 to={link.path}
                 className={`px-4 py-3 rounded-2xl text-base font-medium transition-colors whitespace-nowrap ${
                   isActive(link.path)
-                    ? 'bg-accent text-accent-fg'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950'
                     : 'text-fg-light dark:text-fg-dark hover:bg-card-light-subtle dark:hover:bg-card-dark'
                 }`}
               >

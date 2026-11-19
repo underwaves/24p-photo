@@ -23,7 +23,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
         localStorage.setItem(JOBS_STORAGE_KEY, JSON.stringify(data));
       }
     } catch (err: unknown) {
-      console.warn('API fetch jobs failed, fallback to local cache:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API fetch jobs failed, fallback to local cache:', err);
+      }
       try {
         const stored = localStorage.getItem(JOBS_STORAGE_KEY);
         let list: Job[] = stored ? JSON.parse(stored) : INITIAL_JOBS;
@@ -92,7 +94,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true, job: newJob };
     } catch (err: unknown) {
-      console.warn('API create job failed, falling back to local storage:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API create job failed, falling back to local storage:', err);
+      }
       const stored = localStorage.getItem(JOBS_STORAGE_KEY);
       const currentList: Job[] = stored ? JSON.parse(stored) : [...INITIAL_JOBS];
       const newJob: Job = {
@@ -120,7 +124,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true };
     } catch (err: unknown) {
-      console.warn('API update job failed, fallback to local:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API update job failed, fallback to local:', err);
+      }
       const stored = localStorage.getItem(JOBS_STORAGE_KEY);
       const currentList: Job[] = stored ? JSON.parse(stored) : [...INITIAL_JOBS];
       const index = currentList.findIndex((j) => j.id === id);
@@ -144,7 +150,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true };
     } catch (err: unknown) {
-      console.warn('API delete job failed, fallback to local:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API delete job failed, fallback to local:', err);
+      }
       const stored = localStorage.getItem(JOBS_STORAGE_KEY);
       const currentList: Job[] = stored ? JSON.parse(stored) : [...INITIAL_JOBS];
       const filtered = currentList.filter((j) => j.id !== id);
@@ -187,7 +195,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true, photo };
     } catch (err: unknown) {
-      console.warn('Cloudflare R2/D1 upload failed, falling back to local cache:', err);
+      if (import.meta.env.DEV) {
+        console.warn('Cloudflare R2/D1 upload failed, falling back to local cache:', err);
+      }
 
       // Fallback สำหรับโหมดออฟไลน์
       if (onProgress) onProgress(80);
@@ -244,7 +254,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true };
     } catch (err: unknown) {
-      console.warn('API delete photo failed, fallback to local:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API delete photo failed, fallback to local:', err);
+      }
       const stored = localStorage.getItem(JOBS_STORAGE_KEY);
       const currentList: Job[] = stored ? JSON.parse(stored) : [...INITIAL_JOBS];
       const jobIndex = currentList.findIndex((j) => j.id === jobId);
@@ -274,7 +286,9 @@ export function useJobs(category?: Category, publishedOnly: boolean = true) {
       await fetchJobs();
       return { success: true };
     } catch (err: unknown) {
-      console.warn('API reorder photos failed, fallback to local:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API reorder photos failed, fallback to local:', err);
+      }
       const stored = localStorage.getItem(JOBS_STORAGE_KEY);
       const currentList: Job[] = stored ? JSON.parse(stored) : [...INITIAL_JOBS];
       const jobIndex = currentList.findIndex((j) => j.id === jobId);

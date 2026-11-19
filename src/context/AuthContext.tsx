@@ -45,7 +45,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(null);
         }
       } catch (err) {
-        console.warn('Auth token verification failed:', err);
+        if (import.meta.env.DEV) {
+          console.warn('Auth token verification failed:', err);
+        }
         setUser(null);
       } finally {
         setLoading(false);

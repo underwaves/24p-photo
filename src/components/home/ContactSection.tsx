@@ -31,9 +31,13 @@ export const ContactSection: React.FC = () => {
       value: settings.contact.line,
       icon: MessageCircle,
       actionText: 'แอดไลน์',
-      actionUrl: settings.contact.line?.startsWith('@')
-        ? `https://line.me/R/ti/p/${settings.contact.line}`
-        : undefined,
+      actionUrl: settings.contact.line?.startsWith('http')
+        ? settings.contact.line
+        : settings.contact.line?.startsWith('@')
+          ? `https://line.me/R/ti/p/${settings.contact.line}`
+          : settings.contact.line
+            ? `https://line.me/ti/p/~${settings.contact.line}`
+            : undefined,
     },
     {
       key: 'facebook',
@@ -43,7 +47,9 @@ export const ContactSection: React.FC = () => {
       actionText: 'เปิดเพจ',
       actionUrl: settings.contact.facebook?.startsWith('http')
         ? settings.contact.facebook
-        : undefined,
+        : settings.contact.facebook
+          ? `https://facebook.com/${encodeURIComponent(settings.contact.facebook)}`
+          : undefined,
     },
     {
       key: 'instagram',
@@ -51,9 +57,11 @@ export const ContactSection: React.FC = () => {
       value: settings.contact.instagram,
       icon: InstagramIcon,
       actionText: 'ติดตาม IG',
-      actionUrl: settings.contact.instagram
-        ? `https://instagram.com/${settings.contact.instagram.replace('@', '')}`
-        : undefined,
+      actionUrl: settings.contact.instagram?.startsWith('http')
+        ? settings.contact.instagram
+        : settings.contact.instagram
+          ? `https://instagram.com/${settings.contact.instagram.replace('@', '')}`
+          : undefined,
     },
     {
       key: 'email',

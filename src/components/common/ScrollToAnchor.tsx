@@ -17,6 +17,8 @@ export const ScrollToAnchor: React.FC = () => {
         }, 200);
         return () => clearTimeout(timer);
       }
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [location]);
 

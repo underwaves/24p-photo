@@ -170,7 +170,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ defaultCategory })
                   onClick={() => handleSelectCategory(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap ${
                     active
-                      ? 'bg-accent text-accent-fg shadow-sm'
+                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
                       : 'text-fg-light-muted dark:text-fg-dark-muted hover:text-fg-light dark:hover:text-fg-dark'
                   }`}
                 >
@@ -178,7 +178,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ defaultCategory })
                   <span
                     className={`text-[11px] px-1.5 py-0.2 rounded-full font-heading ${
                       active
-                        ? 'bg-black/15 dark:bg-white/20 text-accent-fg'
+                        ? 'bg-white/20 text-white dark:bg-black/10 dark:text-zinc-950'
                         : 'bg-card-light-subtle dark:bg-card-dark-subtle text-fg-light-muted dark:text-fg-dark-muted'
                     }`}
                   >

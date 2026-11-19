@@ -27,7 +27,9 @@ export function useSiteSettings() {
         localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(data));
       }
     } catch (err: unknown) {
-      console.warn('API fetch site_settings error, using fallback:', err);
+      if (import.meta.env.DEV) {
+        console.warn('API fetch site_settings error, using fallback:', err);
+      }
       // Fallback to local storage or initial
       const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
       if (saved) {
@@ -62,7 +64,9 @@ export function useSiteSettings() {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(updated));
       return { success: true };
     } catch (err: unknown) {
-      console.error('Update settings failed:', err);
+      if (import.meta.env.DEV) {
+        console.error('Update settings failed:', err);
+      }
       // Fallback local update
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(updated));
       setSettings(updated);

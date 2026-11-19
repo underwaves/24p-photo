@@ -195,8 +195,8 @@ export const INITIAL_JOBS: Job[] = [
       {
         id: '22222222-aaaa-2222-aaaa-222222222202',
         job_id: '22222222-2222-2222-2222-222222222222',
-        storage_path: 'https://images.unsplash.com/photo-1508672019048-805b876b67e2?auto=format&fit=crop&w=2000&q=82',
-        thumb_path: 'https://images.unsplash.com/photo-1508672019048-805b876b67e2?auto=format&fit=crop&w=600&q=80',
+        storage_path: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=2000&q=82',
+        thumb_path: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=600&q=80',
         sort_order: 2,
         width: 2000,
         height: 1333,
@@ -250,8 +250,8 @@ export const INITIAL_JOBS: Job[] = [
       {
         id: '22222222-aaaa-2222-aaaa-222222222207',
         job_id: '22222222-2222-2222-2222-222222222222',
-        storage_path: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=2000&q=82',
-        thumb_path: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80',
+        storage_path: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=2000&q=82',
+        thumb_path: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=600&q=80',
         sort_order: 7,
         width: 2000,
         height: 1333,
@@ -261,8 +261,8 @@ export const INITIAL_JOBS: Job[] = [
       {
         id: '22222222-aaaa-2222-aaaa-222222222208',
         job_id: '22222222-2222-2222-2222-222222222222',
-        storage_path: 'https://images.unsplash.com/photo-1548625361-195982f1b09b?auto=format&fit=crop&w=2000&q=82',
-        thumb_path: 'https://images.unsplash.com/photo-1548625361-195982f1b09b?auto=format&fit=crop&w=600&q=80',
+        storage_path: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=2000&q=82',
+        thumb_path: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80',
         sort_order: 8,
         width: 2000,
         height: 1333,

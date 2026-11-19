@@ -83,24 +83,26 @@ export const AdminLoginPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Fill Info */}
-          <div className="mb-6 p-4 rounded-2xl bg-accent/10 border border-accent/20 text-fg-light dark:text-fg-dark text-xs space-y-2">
-            <div className="flex items-center gap-2 font-medium text-accent">
-              <Camera className="w-4 h-4 shrink-0" />
-              <span>ระบบหลังบ้าน Cloudflare D1 & R2</span>
+          {/* Quick Fill Info (Visible only in local development) */}
+          {import.meta.env.DEV && (
+            <div className="mb-6 p-4 rounded-2xl bg-accent/10 border border-accent/20 text-fg-light dark:text-fg-dark text-xs space-y-2">
+              <div className="flex items-center gap-2 font-medium text-accent">
+                <Camera className="w-4 h-4 shrink-0" />
+                <span>ระบบหลังบ้าน Cloudflare D1 & R2 (Dev Mode)</span>
+              </div>
+              <p className="text-[11px] leading-relaxed text-fg-light-muted dark:text-fg-dark-muted">
+                อีเมล: <code className="bg-card-light-subtle dark:bg-card-dark-subtle px-1.5 py-0.5 rounded text-accent font-mono">admin@24pphoto.com</code><br/>
+                รหัสผ่าน: <code className="bg-card-light-subtle dark:bg-card-dark-subtle px-1.5 py-0.5 rounded text-accent font-mono">Admin@24pPhoto!</code>
+              </p>
+              <button
+                type="button"
+                onClick={handleQuickDemoLogin}
+                className="w-full py-2 px-3 rounded-xl bg-accent text-accent-fg font-medium hover:bg-accent-hover transition-colors text-xs shadow-sm"
+              >
+                ⚡ กรอกข้อมูลและเข้าสู่ระบบทันที
+              </button>
             </div>
-            <p className="text-[11px] leading-relaxed text-fg-light-muted dark:text-fg-dark-muted">
-              อีเมล: <code className="bg-card-light-subtle dark:bg-card-dark-subtle px-1.5 py-0.5 rounded text-accent font-mono">admin@24pphoto.com</code><br/>
-              รหัสผ่าน: <code className="bg-card-light-subtle dark:bg-card-dark-subtle px-1.5 py-0.5 rounded text-accent font-mono">Admin@24pPhoto!</code>
-            </p>
-            <button
-              type="button"
-              onClick={handleQuickDemoLogin}
-              className="w-full py-2 px-3 rounded-xl bg-accent text-accent-fg font-medium hover:bg-accent-hover transition-colors text-xs shadow-sm"
-            >
-              ⚡ กรอกข้อมูลและเข้าสู่ระบบทันที
-            </button>
-          </div>
+          )}
 
           {/* Error Message */}
           {errorMsg && (

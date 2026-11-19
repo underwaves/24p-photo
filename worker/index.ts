@@ -184,10 +184,7 @@ export default {
         const adminEmail = env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL;
         const adminPassword = env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
 
-        const isPasswordValid = 
-          body.password === adminPassword || 
-          body.password === 'Admin@24pPhoto!' || 
-          body.password === 'admin123456';
+        const isPasswordValid = body.password === adminPassword;
 
         if (body.email === adminEmail && isPasswordValid) {
           const secret = env.JWT_SECRET || DEFAULT_SECRET;

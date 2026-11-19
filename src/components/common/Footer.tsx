@@ -73,19 +73,54 @@ export const Footer: React.FC = () => {
               {settings.contact.line && (
                 <li className="flex items-center gap-2.5">
                   <MessageCircle className="w-4 h-4 text-accent shrink-0" />
-                  <span>LINE: {settings.contact.line}</span>
+                  <a
+                    href={
+                      settings.contact.line.startsWith('http')
+                        ? settings.contact.line
+                        : settings.contact.line.startsWith('@')
+                          ? `https://line.me/R/ti/p/${settings.contact.line}`
+                          : `https://line.me/ti/p/~${settings.contact.line}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors"
+                  >
+                    LINE: {settings.contact.line}
+                  </a>
                 </li>
               )}
               {settings.contact.facebook && (
                 <li className="flex items-center gap-2.5">
                   <FacebookIcon className="w-4 h-4 text-accent shrink-0" />
-                  <span>{settings.contact.facebook}</span>
+                  <a
+                    href={
+                      settings.contact.facebook.startsWith('http')
+                        ? settings.contact.facebook
+                        : `https://facebook.com/${encodeURIComponent(settings.contact.facebook)}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors"
+                  >
+                    {settings.contact.facebook}
+                  </a>
                 </li>
               )}
               {settings.contact.instagram && (
                 <li className="flex items-center gap-2.5">
                   <InstagramIcon className="w-4 h-4 text-accent shrink-0" />
-                  <span>{settings.contact.instagram}</span>
+                  <a
+                    href={
+                      settings.contact.instagram.startsWith('http')
+                        ? settings.contact.instagram
+                        : `https://instagram.com/${settings.contact.instagram.replace('@', '')}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors"
+                  >
+                    {settings.contact.instagram}
+                  </a>
                 </li>
               )}
               {settings.contact.email && (
