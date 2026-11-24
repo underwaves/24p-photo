@@ -14,8 +14,8 @@
 | :--- | :--- |
 | **เว็บไซต์จริง (Production URL)** | [https://24p-photo.wo-nad.workers.dev](https://24p-photo.wo-nad.workers.dev) |
 | **ลิงก์เข้าสู่ระบบหลังบ้าน (Admin)** | [https://24p-photo.wo-nad.workers.dev/admin/login](https://24p-photo.wo-nad.workers.dev/admin/login) |
-| **อีเมลผู้ดูแลระบบเริ่มต้น** | `admin@24pphoto.com` |
-| **รหัสผ่านผู้ดูแลระบบเริ่มต้น** | `Admin@24pPhoto!` |
+| **อีเมลผู้ดูแลระบบ** | `admin@24pphoto.com` |
+| **รหัสผ่านผู้ดูแลระบบ** | จัดเก็บแบบเข้ารหัสใน Cloudflare Secrets (ส่งมอบให้ลูกค้าเป็นการส่วนตัว ห้ามเปิดเผยในที่สาธารณะ) |
 | **ซอร์สโค้ด (GitHub Repository)** | [https://github.com/underwaves/24p-photo](https://github.com/underwaves/24p-photo) (Branch: `main`) |
 | **ระบบฐานข้อมูล & สื่อ** | Cloudflare D1 Database (`24p-photo-db`) และ Cloudflare R2 Storage (`24p-photo-bucket`) |
 

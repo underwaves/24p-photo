@@ -22,16 +22,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const checkAuth = async () => {
       const token = getAuthToken();
       if (!token) {
-        // เช็คกรณีเคยล็อกอิน demo ไว้
-        const demoAuth = localStorage.getItem('palm_demo_auth');
-        if (demoAuth === 'true') {
-          setUser({
-            id: 'admin-demo-id',
-            email: 'admin@24pphoto.com',
-            name: '24p PHOTO Admin',
-          });
-          setIsDemoMode(true);
-        }
         setLoading(false);
         return;
       }
@@ -62,28 +52,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await apiAuth.login(email, password);
       if (res && res.user) {
         setUser(res.user);
-        setIsDemoMode(false);
-        localStorage.removeItem('palm_demo_auth');
         return { error: null };
       }
-      return { error: new Error('เข้าสู่ระบบไม่สำเร็จ') };
+      return { error: new Error('อีเมลหรือรหัสผ่านไม่ถูกต้อง') };
     } catch (err: unknown) {
-      // หาก Worker หรือเน็ตเวิร์กมีปัญหา แต่กรอกรหัสถูกต้อง ให้เปิดโหมด fallback
-      if (
-        email === 'admin@24pphoto.com' &&
-        (password === 'Admin@24pPhoto!' || password === 'admin123456')
-      ) {
-        localStorage.setItem('palm_demo_auth', 'true');
-        const fallbackUser: AdminUser = {
-          id: 'admin-fallback-id',
-          email,
-          name: '24p PHOTO Admin',
-        };
-        setUser(fallbackUser);
-        setIsDemoMode(true);
-        return { error: null };
-      }
-
       return { error: err as Error };
     }
   };
@@ -91,13 +63,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signOut = async (): Promise<{ error: Error | null }> => {
     try {
       await apiAuth.logout();
-      localStorage.removeItem('palm_demo_auth');
+    } catch {
+      // Ignore network errors on logout
+    } finally {
       setUser(null);
-      setIsDemoMode(false);
-      return { error: null };
-    } catch (err: unknown) {
-      return { error: err as Error };
     }
+    return { error: null };
   };
 
   return (

@@ -7,10 +7,18 @@ export interface Env {
   JWT_SECRET?: string;
 }
 
-// Helpers for Auth with Web Crypto HMAC-SHA256
-const DEFAULT_SECRET = '24p-photo-super-secret-key-2024';
-const DEFAULT_ADMIN_EMAIL = 'admin@24pphoto.com';
-const DEFAULT_ADMIN_PASSWORD = 'Admin@24pPhoto!';
+// Helpers for Auth with Web Crypto HMAC-SHA256 & Timing-Safe Equality
+function timingSafeEqual(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const aBuf = enc.encode(a);
+  const bBuf = enc.encode(b);
+  if (aBuf.byteLength !== bBuf.byteLength) return false;
+  let diff = 0;
+  for (let i = 0; i < aBuf.byteLength; i++) {
+    diff |= aBuf[i] ^ bBuf[i];
+  }
+  return diff === 0;
+}
 
 async function getHmacKey(secret: string): Promise<CryptoKey> {
   const enc = new TextEncoder();
@@ -120,7 +128,10 @@ async function authenticate(request: Request, env: Env): Promise<{ ok: boolean; 
     return { ok: false };
   }
   const token = authHeader.substring(7);
-  const secret = env.JWT_SECRET || DEFAULT_SECRET;
+  const secret = env.JWT_SECRET;
+  if (!secret) {
+    return { ok: false };
+  }
   const payload = await verifyJwt(token, secret);
   if (!payload || !payload.email) {
     return { ok: false };
@@ -181,13 +192,21 @@ export default {
     if (url.pathname === '/api/auth/login' && method === 'POST') {
       try {
         const body = (await request.json()) as { email?: string; password?: string };
-        const adminEmail = env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL;
-        const adminPassword = env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
+        const adminEmail = env.ADMIN_EMAIL;
+        const adminPassword = env.ADMIN_PASSWORD;
+        const jwtSecret = env.JWT_SECRET;
 
-        const isPasswordValid = body.password === adminPassword;
+        if (!adminEmail || !adminPassword || !jwtSecret) {
+          return jsonResponse(
+            { success: false, error: 'ระบบยืนยันตัวตนยังไม่พร้อมใช้งาน กรุณาตั้งค่า ADMIN_PASSWORD และ JWT_SECRET ใน Cloudflare Secrets' },
+            500
+          );
+        }
 
-        if (body.email === adminEmail && isPasswordValid) {
-          const secret = env.JWT_SECRET || DEFAULT_SECRET;
+        const isEmailValid = body.email ? timingSafeEqual(body.email.trim().toLowerCase(), adminEmail.trim().toLowerCase()) : false;
+        const isPasswordValid = body.password ? timingSafeEqual(body.password, adminPassword) : false;
+
+        if (isEmailValid && isPasswordValid) {
           const token = await signJwt(
             {
               sub: 'admin',
@@ -195,7 +214,7 @@ export default {
               name: '24p PHOTO Admin',
               exp: Date.now() + 7 * 86400 * 1000, // 7 days
             },
-            secret
+            jwtSecret
           );
 
           return jsonResponse({

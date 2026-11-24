@@ -25,8 +25,7 @@
 ### ⚙️ หลังบ้าน (Admin Back-Office)
 - **ระบบความปลอดภัย (Admin Authentication):** ป้องกันทุกหน้า `/admin` ด้วย Route Guard และ Server-Side JWT Verification
   - เข้าใช้งานที่: `/admin` หรือ `/admin/login`
-  - อีเมลแอดมิน: `admin@24pphoto.com`
-  - รหัสผ่าน: `Admin@24pPhoto!` (หรือ `admin123456`)
+  - การจัดการสิทธิ์: ยืนยันตัวตนผ่าน Cloudflare Worker Secrets (`ADMIN_PASSWORD`, `JWT_SECRET`) เพื่อความปลอดภัยขั้นสูงสุด และส่งมอบข้อมูลเข้าใช้งานให้ผู้ดูแลร้านโดยตรง
 - **ระบบย่อภาพอัตโนมัติฝั่ง Client ก่อนอัปโหลด:**
   - ย่อภาพหลัก: ปรับด้านที่ยาวที่สุดไม่เกิน 2,000px คุณภาพ WebP/JPEG ~82% (ลดขนาดไฟล์จาก 15MB เหลือเพียง ~300KB-800KB โดยภาพยังคมชัดสูง)
   - สร้าง Thumbnail: ขนาดไม่เกิน 600px เพื่อให้โหลดกริดหน้าเว็บได้รวดเร็วทันใจ
@@ -91,10 +90,8 @@ npm run build && npx wrangler deploy
 
 ---
 
-## 🔐 ข้อมูลเข้าสู่ระบบหลังบ้าน (Admin Credentials)
+## 🔐 ระบบความปลอดภัยหลังบ้าน (Admin Security)
 
-| ข้อมูล | ค่าเริ่มต้น |
-|---|---|
-| URL | `https://24p-photo.wo-nad.workers.dev/admin/login` |
-| Email | `admin@24pphoto.com` |
-| Password | `Admin@24pPhoto!` หรือ `admin123456` |
+ระบบหลังบ้านใช้การยืนยันตัวตนผ่าน Cloudflare Workers Environment Secrets และ JWT Token ปลอดภัยสูง:
+- **URL เข้าสู่ระบบ:** `https://24p-photo.wo-nad.workers.dev/admin/login`
+- **การจัดการรหัสผ่าน:** รหัสผ่านจริงถูกจัดเก็บแบบเข้ารหัสใน Cloudflare Secrets (`ADMIN_PASSWORD`, `JWT_SECRET`) โดยไม่มีการเปิดเผยในโค้ดหรือเอกสารสาธารณะ เพื่อความปลอดภัยของข้อมูลช่างภาพและลูกค้า

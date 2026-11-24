@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Camera, LayoutGrid, Settings, ExternalLink, LogOut, Sun, Moon, AlertTriangle } from 'lucide-react';
+import { Camera, LayoutGrid, Settings, ExternalLink, LogOut, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../common/Toast';
 
 export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, signOut, isDemoMode } = useAuth();
+  const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const location = useLocation();
@@ -128,23 +128,6 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
           })}
         </div>
       </header>
-
-      {/* Demo Mode Alert Banner */}
-      {isDemoMode && (
-        <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-600 dark:text-amber-400 py-2.5 px-4 text-xs">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>
-                <strong>โหมดจำลอง (Demo Mode):</strong> ระบบกำลังจำลองการทำงาน ข้อมูลจะถูกจัดเก็บในหน่วยความจำเครื่อง และแสดงผลไปยังหน้าบ้านได้ทันที
-              </span>
-            </div>
-            <span className="text-[11px] opacity-80 underline underline-offset-2">
-              เชื่อมต่อ Cloudflare D1 Database และ R2 Storage
-            </span>
-          </div>
-        </div>
-      )}
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
